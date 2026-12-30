@@ -22,11 +22,15 @@ app.post("/api/generate", async (req, res) => {
     const { request } = req.body;
 
     if (!request || !request.trim()) {
-      return res.status(400).json({ error: "Please enter a project request." });
+      return res.status(400).json({
+        error: "Please enter a project request."
+      });
     }
 
     if (!process.env.GEMINI_API_KEY) {
-      return res.status(500).json({ error: "Gemini API key is not configured." });
+      return res.status(500).json({
+        error: "Gemini API key is not configured."
+      });
     }
 
     const prompt = `
@@ -34,9 +38,15 @@ You are BriefReady, an expert project brief assistant.
 
 Convert the following client request into a structured project brief.
 
-Keep the original meaning. Do not invent confirmed requirements.
-Separate confirmed requirements from unclear requirements.
-Return ONLY valid JSON with these exact fields:
+Rules:
+- Preserve the client's original meaning.
+- Never invent confirmed requirements.
+- Separate confirmed and unclear requirements.
+- Identify missing decisions.
+- Create useful deliverables and client questions.
+- Return ONLY valid JSON.
+
+Use exactly these fields:
 {
   "projectTitle": "string",
   "summary": "string",
@@ -53,16 +63,18 @@ ${request}
 `;
 
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/interactions",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-goog-api-key": process.env.GEMINI_API_KEY
+          "x-goog-api-key": process.env.GEMINI_API_KEY,
+          "Api-Revision": "2026-05-20"
         },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: "application/json" }
+          model: "gemini-3.5-flash-lite",
+          input: prompt,
+          store: false
         })
       }
     );
@@ -70,21 +82,53 @@ ${request}
     const data = await response.json();
 
     if (!response.ok) {
+      console.error("Gemini API error:", data);
+
       return res.status(response.status).json({
-        error: data.error?.message || "Gemini request failed."
+        error: data.error?.message || "Gemini API request failed."
       });
     }
 
-    const resultText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+    const outputText =
+      data.output_text ||
+      (data.steps || [])
+        .filter(step => step.type === "model_output")
+        .flatMap(step => step.content || [])
+        .filter(item => item.type === "text")
+        .map(item => item.text)
+        .join("\n");
 
-    if (!resultText) {
-      return res.status(500).json({ error: "Gemini returned an empty response." });
+    if (!outputText) {
+      return res.status(500).json({
+        error: "Gemini returned an empty response."
+      });
     }
 
-    res.json(JSON.parse(resultText));
+    const cleaned = outputText
+      .replace(/^```json\s*/i, "")
+      .replace(/^```\s*/i, "")
+      .replace(/\s*```$/, "")
+      .trim();
+
+    const result = JSON.parse(cleaned);
+
+    res.json({
+      projectTitle: result.projectTitle || "",
+      summary: result.summary || "",
+      confirmed: result.confirmed || [],
+      unclear: result.unclear || [],
+      missingDecisions: result.missingDecisions || [],
+      deliverables: result.deliverables || [],
+      questions: result.questions || [],
+      assumptions: result.assumptions || []
+    });
+
   } catch (error) {
     console.error("BriefReady error:", error);
-    res.status(500).json({ error: "Could not generate the brief. Please try again." });
+
+    res.status(500).json({
+      error: error.message || "Could not generate the brief."
+    });
   }
 });
 
