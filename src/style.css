@@ -1,824 +1,483 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-
-:root {
-  font-family: 'DM Sans', sans-serif;
-  color: #e9eaf2;
-  background: #0d0e14;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background: #0d0e14;
-}
-
-button, input, textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.app-shell {
-  display: flex;
-  min-height: 100vh;
-}
-
-.sidebar {
-  width: 250px;
-  background: #11121a;
-  border-right: 1px solid #252631;
-  padding: 27px 18px;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 0 5px 38px;
-}
-
-.brand-symbol {
-  width: 39px;
-  height: 39px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #8b5cf6, #5b42cf);
-  color: white;
-  border-radius: 12px;
-  font-size: 23px;
-  font-weight: 800;
-}
-
-.brand h2 {
-  font-size: 19px;
-  margin: 0;
-  color: #fff;
-  letter-spacing: -0.7px;
-}
-
-.brand span {
-  font-size: 8px;
-  color: #88899b;
-  letter-spacing: 1px;
-}
-
-.nav-label {
-  color: #696b7c;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  padding: 0 12px;
-  margin-bottom: 12px;
-}
-
-.nav-item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 12px 13px;
-  border: 0;
-  border-radius: 9px;
-  color: #9294a6;
-  background: transparent;
-  text-align: left;
-  font-size: 13px;
-  margin-bottom: 5px;
-}
-
-.nav-item:hover,
-.nav-item.active {
-  color: #fff;
-  background: #252238;
-}
-
-.nav-item.active {
-  border-left: 3px solid #9875ff;
-}
-
-.sidebar-bottom {
-  margin-top: auto;
-}
-
-.sidebar-user {
-  border-top: 1px solid #282936;
-  padding: 20px 5px 0;
-  margin-top: 17px;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  color: #aaaabd;
-}
-
-.sidebar-user strong,
-.sidebar-user span {
-  display: block;
-}
-
-.sidebar-user strong {
-  color: #e8e8ef;
-  font-size: 12px;
-}
-
-.sidebar-user span {
-  color: #77798a;
-  font-size: 10px;
-  margin-top: 4px;
-}
-
-.main-area {
-  flex: 1;
-  min-width: 0;
-}
-
-.topbar {
-  height: 75px;
-  border-bottom: 1px solid #242530;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 42px;
-}
-
-.topbar-left {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  font-size: 12px;
-  color: #85879a;
-}
-
-.topbar-left strong {
-  color: #e7e7ef;
-}
-
-.breadcrumb {
-  color: #555768;
-}
-
-.profile-area {
-  position: relative;
-}
-
-.profile-button {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #c9c9d6;
-  background: transparent;
-  border: 0;
-  font-size: 12px;
-}
-
-.profile-dropdown {
-  position: absolute;
-  z-index: 20;
-  top: 42px;
-  right: 0;
-  width: 190px;
-  background: #1b1c27;
-  border: 1px solid #343544;
-  border-radius: 10px;
-  padding: 12px;
-  box-shadow: 0 15px 40px #0008;
-}
-
-.profile-dropdown strong {
-  display: block;
-  font-size: 12px;
-  padding: 8px;
-}
-
-.profile-dropdown button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 9px;
-  background: transparent;
-  color: #bcbccc;
-  border: 0;
-  text-align: left;
-  font-size: 12px;
-}
-
-.profile-dropdown button:hover {
-  background: #292a37;
-}
-
-.page-content {
-  max-width: 1250px;
-  margin: auto;
-  padding: 42px;
-}
-
-.welcome-row,
-.workspace-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 32px;
-}
-
-.eyebrow {
-  color: #a48aff;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.7px;
-  margin-bottom: 12px;
-}
-
-h1 {
-  color: #f4f3fa;
-  font-family: 'Manrope', sans-serif;
-  font-size: clamp(26px, 4vw, 37px);
-  line-height: 1.2;
-  letter-spacing: -1.5px;
-  margin: 0;
-}
-
-h1 span {
-  color: #a78bfa;
-}
-
-.welcome-row p,
-.workspace-header p {
-  color: #858698;
-  font-size: 13px;
-  margin-top: 11px;
-}
-
-.welcome-icon {
-  width: 75px;
-  height: 75px;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  color: #b9a4ff;
-  background: #211b36;
-  border: 1px solid #423363;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 28px;
-}
-
-.stat-card {
-  padding: 21px;
-  border: 1px solid #292a36;
-  border-radius: 13px;
-  background: #15161f;
-}
-
-.stat-card span {
-  color: #9394a5;
-  font-size: 12px;
-}
-
-.stat-card h2 {
-  font-size: 26px;
-  color: #f4f3fa;
-  margin: 12px 0 5px;
-}
-
-.stat-card small {
-  color: #77798b;
-  font-size: 10px;
-}
-
-.stat-card .status-text {
-  font-size: 20px;
-  color: #a78bfa;
-}
-
-.generator-card {
-  background: #15161f;
-  border: 1px solid #30303e;
-  border-radius: 15px;
-  padding: 25px;
-}
-
-.generator-heading {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-bottom: 25px;
-}
-
-.generator-icon {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  color: #b69aff;
-  background: #28203d;
-  border-radius: 12px;
-}
-
-.generator-heading h2,
-.recent-heading h2 {
-  font-size: 16px;
-  color: #f0eff8;
-  margin: 0;
-}
-
-.generator-heading p,
-.recent-heading p {
-  color: #828495;
-  font-size: 11px;
-  margin: 6px 0 0;
-}
-
-.generator-card label,
-.summary-card label {
-  display: block;
-  color: #a1a2b3;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin-bottom: 10px;
-}
-
-.generator-card textarea,
-.summary-card textarea {
-  width: 100%;
-  min-height: 145px;
-  resize: vertical;
-  background: #0f1018;
-  border: 1px solid #30313e;
-  border-radius: 9px;
-  padding: 16px;
-  color: #e8e7f0;
-  outline: none;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-textarea:focus,
-input:focus {
-  border-color: #9271ed !important;
-}
-
-.generator-card textarea::placeholder {
-  color: #656779;
-}
-
-.generator-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-top: 18px;
-}
-
-.generator-footer > span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #858698;
-  font-size: 11px;
-}
-
-.primary-button,
-.secondary-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  border-radius: 8px;
-  padding: 11px 17px;
-  font-size: 12px;
-  font-weight: 600;
-  transition: 0.2s;
-}
-
-.primary-button {
-  background: #8663e8;
-  color: #fff;
-  border: 1px solid #9878f5;
-}
-
-.primary-button:hover {
-  background: #9a7af5;
-  transform: translateY(-1px);
-}
-
-.secondary-button {
-  color: #c7c6d4;
-  background: #1d1e29;
-  border: 1px solid #343542;
-}
-
-.secondary-button:hover {
-  border-color: #9071e7;
-}
-
-.recent-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 34px 0 17px;
-}
-
-.text-button {
-  background: transparent;
-  color: #ac91ff;
-  border: 0;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11px;
-}
-
-.empty-state {
-  border: 1px dashed #343542;
-  border-radius: 12px;
-  padding: 40px 20px;
-  text-align: center;
-  color: #88899b;
-  background: #13141c;
-}
-
-.empty-state h3 {
-  color: #d9d8e3;
-  font-size: 14px;
-}
-
-.empty-state p {
-  font-size: 11px;
-}
-
-.empty-state > svg {
-  color: #9878f5;
-}
-
-.project-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.project-row {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  width: 100%;
-  padding: 15px;
-  background: #15161f;
-  border: 1px solid #292a36;
-  border-radius: 10px;
-  color: #a78bfa;
-  text-align: left;
-}
-
-.project-row:hover {
-  border-color: #7258b8;
-}
-
-.project-row div,
-.project-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.project-row strong,
-.project-row span,
-.project-info strong,
-.project-info span {
-  display: block;
-}
-
-.project-row strong,
-.project-info strong {
-  color: #e8e7f0;
-  font-size: 12px;
-}
-
-.project-row span,
-.project-info span {
-  color: #7f8091;
-  font-size: 10px;
-  margin-top: 5px;
-}
-
-.project-info {
-  background: transparent;
-  border: 0;
-  text-align: left;
-}
-
-.workspace-page {
-  width: 100%;
-}
-
-.workspace-header {
-  align-items: flex-start;
-}
-
-.workspace-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.summary-card,
-.brief-section,
-.original-request {
-  background: #15161f;
-  border: 1px solid #2c2d39;
-  border-radius: 12px;
-  padding: 20px;
-}
-
-.summary-card {
-  margin-bottom: 18px;
-}
-
-.section-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #ac91ff;
-}
-
-.section-title h3 {
-  font-size: 13px;
-  color: #e9e8f1;
-  margin: 0;
-}
-
-.summary-card .section-title {
-  margin-bottom: 22px;
-}
-
-.title-input,
-.summary-card input:not([type="checkbox"]) {
-  width: 100%;
-  padding: 11px;
-  margin-bottom: 20px;
-  background: #0f1018;
-  border: 1px solid #30313e;
-  color: #e9e8f1;
-  border-radius: 7px;
-  outline: none;
-}
-
-.summary-card textarea {
-  min-height: 100px;
-}
-
-.brief-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.brief-section {
-  min-width: 0;
-}
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
-}
-
-.item-count {
-  background: #29223d;
-  color: #bda7ff;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 10px;
-}
-
-.editable-list {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.editable-item {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-}
-
-.editable-item input,
-.check-item > input:not([type="checkbox"]) {
-  flex: 1;
-  min-width: 0;
-  background: #10111a;
-  color: #d8d7e2;
-  border: 1px solid #2e2f3a;
-  border-radius: 6px;
-  padding: 9px;
-  outline: none;
-  font-size: 11px;
-}
-
-.icon-button {
-  display: grid;
-  place-items: center;
-  background: transparent;
-  border: 0;
-  color: #858698;
-  padding: 7px;
-  border-radius: 5px;
-}
-
-.icon-button:hover,
-.delete-item:hover {
-  color: #ff777f;
-  background: #35212a;
-}
-
-.add-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  padding: 8px 0;
-  color: #a88cff;
-  border: 0;
-  background: transparent;
-  font-size: 11px;
-}
-
-.check-item {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 10px;
-}
-
-.check-item input[type="checkbox"] {
-  accent-color: #9878f5;
-  width: 15px;
-  height: 15px;
-}
-
-.original-request {
-  margin-top: 17px;
-}
-
-.original-request h3 {
-  color: #e7e6f0;
-  font-size: 13px;
-}
-
-.original-request p {
-  color: #999aac;
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.error-message {
-  color: #ff858d;
-  font-size: 12px;
-  margin-top: 12px;
-}
-
-.settings-card {
-  margin-top: 25px;
-  max-width: 600px;
-}
-
-.settings-note {
-  color: #9293a3;
-  font-size: 11px;
-}
-
-.mobile-menu,
-.mobile-close,
-.mobile-overlay {
-  display: none;
-}
-
-@media (max-width: 900px) {
-  .sidebar {
-    width: 220px;
+import React, { useEffect, useState } from "react";
+import {
+  LayoutDashboard, FolderOpen, FileText, Settings, Plus,
+  Trash2, Download, Copy, Menu, X, ArrowRight,
+  CheckCircle2, Circle, AlertCircle, Save, Quote
+} from "lucide-react";
+import "./style.css";
+
+const blankBrief = () => ({
+  id: null,
+  title: "",
+  client: "",
+  originalRequest: "",
+  summary: "",
+  confirmed: [],
+  unclear: [],
+  decisions: [],
+  deliverables: [],
+  questions: [],
+  createdAt: new Date().toLocaleDateString()
+});
+
+export default function App() {
+  const [page, setPage] = useState("overview");
+  const [brief, setBrief] = useState(blankBrief);
+  const [projects, setProjects] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("briefready-projects")) || [];
+    } catch {
+      return [];
+    }
+  });
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    localStorage.setItem("briefready-projects", JSON.stringify(projects));
+  }, [projects]);
+
+  function notify(text) {
+    setMessage(text);
+    setTimeout(() => setMessage(""), 2200);
   }
 
-  .page-content {
-    padding: 28px;
+  function update(field, value) {
+    setBrief(old => ({ ...old, [field]: value }));
   }
 
-  .topbar {
-    padding: 0 25px;
+  function createWorkspace() {
+    if (!brief.originalRequest.trim()) {
+      notify("Paste the client's request first.");
+      return;
+    }
+    if (!brief.id) {
+      setBrief(old => ({
+        ...old,
+        id: Date.now(),
+        title: old.title || "Untitled project"
+      }));
+    }
+    setPage("editor");
   }
+
+  function newProject() {
+    setBrief(blankBrief());
+    setPage("editor");
+    setMenuOpen(false);
+  }
+
+  function addItem(field) {
+    update(field, [...brief[field], { text: "", source: "", done: false }]);
+  }
+
+  function editItem(field, index, key, value) {
+    const next = [...brief[field]];
+    next[index] = { ...next[index], [key]: value };
+    update(field, next);
+  }
+
+  function removeItem(field, index) {
+    update(field, brief[field].filter((_, i) => i !== index));
+  }
+
+  function saveProject() {
+    if (!brief.title.trim()) {
+      notify("Enter a project title before saving.");
+      return;
+    }
+
+    const saved = {
+      ...brief,
+      id: brief.id || Date.now(),
+      createdAt: brief.createdAt || new Date().toLocaleDateString()
+    };
+
+    setProjects(old => {
+      const exists = old.some(item => item.id === saved.id);
+      return exists
+        ? old.map(item => item.id === saved.id ? saved : item)
+        : [saved, ...old];
+    });
+
+    setBrief(saved);
+    notify("Project saved.");
+  }
+
+  function openProject(project) {
+    setBrief(project);
+    setPage("editor");
+    setMenuOpen(false);
+  }
+
+  function deleteProject(id) {
+    setProjects(old => old.filter(item => item.id !== id));
+    if (brief.id === id) setBrief(blankBrief());
+    notify("Project deleted.");
+  }
+
+  function exportProject() {
+    const text = [
+      brief.title,
+      `Client: ${brief.client}`,
+      "",
+      "ORIGINAL CLIENT REQUEST",
+      brief.originalRequest,
+      "",
+      "PROJECT SUMMARY",
+      brief.summary,
+      "",
+      "CONFIRMED REQUIREMENTS",
+      ...brief.confirmed.map(x => `- ${x.text}\n  Source: ${x.source}`),
+      "",
+      "UNCLEAR REQUIREMENTS",
+      ...brief.unclear.map(x => `- ${x.text}\n  Source: ${x.source}`),
+      "",
+      "MISSING DECISIONS",
+      ...brief.decisions.map(x => `- ${x.text}`),
+      "",
+      "DELIVERABLES",
+      ...brief.deliverables.map(x => `- [${x.done ? "x" : " "}] ${x.text}`),
+      "",
+      "CLIENT QUESTIONS",
+      ...brief.questions.map(x => `- ${x.text}`)
+    ].join("\n");
+
+    const blob = new Blob([text], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${brief.title || "project-brief"}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+    notify("Brief exported.");
+  }
+
+  async function copyProject() {
+    try {
+      await navigator.clipboard.writeText(
+        `${brief.title}\n\n${brief.originalRequest}\n\n${brief.summary}`
+      );
+      notify("Copied to clipboard.");
+    } catch {
+      notify("Copy unavailable in this browser.");
+    }
+  }
+
+  function ItemSection({ title, subtitle, field, source = true, checklist = false }) {
+    return (
+      <section className="work-section">
+        <div className="work-section-heading">
+          <div>
+            <h3>{title}</h3>
+            <p>{subtitle}</p>
+          </div>
+          <button className="add-button" onClick={() => addItem(field)}>
+            <Plus size={15} /> Add item
+          </button>
+        </div>
+
+        {brief[field].length === 0 && (
+          <div className="section-empty">Nothing added yet.</div>
+        )}
+
+        {brief[field].map((item, index) => (
+          <div className="requirement-item" key={index}>
+            {checklist && (
+              <button
+                className={`check-control ${item.done ? "checked" : ""}`}
+                onClick={() => editItem(field, index, "done", !item.done)}
+                title="Toggle completion"
+              >
+                {item.done ? <CheckCircle2 size={19} /> : <Circle size={19} />}
+              </button>
+            )}
+
+            <div className="requirement-fields">
+              <input
+                value={item.text}
+                placeholder="Describe the item..."
+                onChange={e => editItem(field, index, "text", e.target.value)}
+              />
+              {source && (
+                <div className="source-input">
+                  <Quote size={13} />
+                  <input
+                    value={item.source}
+                    placeholder="Original client wording / evidence (optional)"
+                    onChange={e => editItem(field, index, "source", e.target.value)}
+                  />
+                </div>
+              )}
+            </div>
+
+            <button
+              className="remove-item"
+              onClick={() => removeItem(field, index)}
+              title="Remove item"
+            >
+              <Trash2 size={15} />
+            </button>
+          </div>
+        ))}
+      </section>
+    );
+  }
+
+  const nav = [
+    { id: "overview", label: "Overview", icon: LayoutDashboard },
+    { id: "projects", label: "Projects", icon: FolderOpen },
+    { id: "editor", label: "Brief workspace", icon: FileText },
+    { id: "settings", label: "Settings", icon: Settings }
+  ];
+
+  return (
+    <div className="app-shell">
+      {menuOpen && (
+        <button className="menu-backdrop" onClick={() => setMenuOpen(false)} />
+      )}
+
+      <aside className={`sidebar ${menuOpen ? "sidebar-open" : ""}`}>
+        <div className="brand">
+          <div className="brand-logo">B</div>
+          <div>
+            <strong>BriefReady</strong>
+            <span>Project clarity workspace</span>
+          </div>
+          <button className="close-menu" onClick={() => setMenuOpen(false)}>
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="nav-caption">WORKSPACE</div>
+        <nav>
+          {nav.map(item => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.id}
+                className={`nav-item ${page === item.id ? "active" : ""}`}
+                onClick={() => {
+                  setPage(item.id);
+                  setMenuOpen(false);
+                }}
+              >
+                <Icon size={18} />
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="sidebar-footer">
+          <div className="sidebar-note">
+            <FileText size={19} />
+            <strong>Clear projects start here.</strong>
+            <p>Keep requirements, decisions and deliverables in one place.</p>
+          </div>
+          <div className="profile-row">
+            <div className="profile-avatar">B</div>
+            <div><strong>My workspace</strong><span>Personal account</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <main className="main-area">
+        <header className="topbar">
+          <button className="menu-toggle" onClick={() => setMenuOpen(true)}>
+            <Menu size={21} />
+          </button>
+          <div className="breadcrumb">Workspace <span>/</span> {nav.find(x => x.id === page)?.label}</div>
+          <div className="topbar-label"><span /> Workspace ready</div>
+        </header>
+
+        <div className="content-area">
+          {message && <div className="notice"><CheckCircle2 size={16} /> {message}</div>}
+
+          {page === "overview" && (
+            <>
+              <section className="welcome-hero">
+                <div className="hero-copy">
+                  <div className="eyebrow">PROJECT MANAGEMENT WORKSPACE</div>
+                  <h1>Make every project<br /><span>clear from the start.</span></h1>
+                  <p>
+                    Organise client requests, record requirements,
+                    resolve uncertainties and keep deliverables on track.
+                  </p>
+                  <button className="primary-button" onClick={newProject}>
+                    Create a project <ArrowRight size={17} />
+                  </button>
+                </div>
+                <div className="hero-art">
+                  <div className="art-glow" />
+                  <div className="art-document">
+                    <div className="art-doc-head"><FileText size={21} /> PROJECT BRIEF</div>
+                    <div className="art-rule wide" />
+                    <div className="art-rule" />
+                    <div className="art-rule short" />
+                    <div className="art-separator" />
+                    <div className="art-status"><CheckCircle2 size={16} /> Requirements organised</div>
+                    <div className="art-status"><CheckCircle2 size={16} /> Decisions recorded</div>
+                    <div className="art-status"><CheckCircle2 size={16} /> Deliverables tracked</div>
+                  </div>
+                </div>
+              </section>
+
+              <div className="overview-stats">
+                <div className="overview-stat"><span>01</span><strong>{projects.length}</strong><small>Saved projects</small></div>
+                <div className="overview-stat"><span>02</span><strong>{projects.reduce((n, p) => n + (p.confirmed?.length || 0), 0)}</strong><small>Recorded requirements</small></div>
+                <div className="overview-stat"><span>03</span><strong>{projects.reduce((n, p) => n + (p.deliverables?.filter(d => d.done).length || 0), 0)}</strong><small>Completed deliverables</small></div>
+              </div>
+
+              <div className="section-heading-main">
+                <div><h2>Start with a client request</h2><p>Keep the client's original words as your reference.</p></div>
+              </div>
+
+              <div className="request-card">
+                <label>CLIENT / PROJECT NAME</label>
+                <input
+                  value={brief.title}
+                  onChange={e => update("title", e.target.value)}
+                  placeholder="e.g. Nova clothing website"
+                />
+                <label>ORIGINAL CLIENT REQUEST</label>
+                <textarea
+                  value={brief.originalRequest}
+                  onChange={e => update("originalRequest", e.target.value)}
+                  placeholder="Paste the client's complete request here..."
+                />
+                <div className="request-footer">
+                  <span><Quote size={14} /> Original wording is preserved in your workspace.</span>
+                  <button className="primary-button" onClick={createWorkspace}>
+                    Organise request <ArrowRight size={16} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="section-heading-main recent-heading">
+                <div><h2>Recent projects</h2><p>Continue working on a saved brief.</p></div>
+                <button className="link-button" onClick={() => setPage("projects")}>View all <ArrowRight size={15} /></button>
+              </div>
+              <ProjectList projects={projects.slice(0, 4)} openProject={openProject} deleteProject={deleteProject} />
+            </>
+          )}
+
+          {page === "editor" && (
+            <>
+              <div className="page-heading">
+                <div><div className="eyebrow">PROJECT WORKSPACE</div><h1>Project brief</h1><p>Record what is known, what is unclear and what needs a decision.</p></div>
+                <button className="secondary-button" onClick={newProject}><Plus size={16} /> New project</button>
+              </div>
+
+              <div className="editor-meta">
+                <div><label>PROJECT NAME</label><input value={brief.title} onChange={e => update("title", e.target.value)} placeholder="Enter project name" /></div>
+                <div><label>CLIENT NAME</label><input value={brief.client} onChange={e => update("client", e.target.value)} placeholder="Enter client name" /></div>
+              </div>
+
+              <div className="editor-grid">
+                <div className="original-panel">
+                  <div className="panel-title"><Quote size={17} /><h3>Original client request</h3></div>
+                  <textarea
+                    value={brief.originalRequest}
+                    onChange={e => update("originalRequest", e.target.value)}
+                    placeholder="Paste the original request here..."
+                  />
+                  <div className="original-note"><AlertCircle size={15} /> Keep the original wording unchanged when possible. Use it as evidence when recording requirements.</div>
+                  <label className="field-label">PROJECT SUMMARY</label>
+                  <textarea
+                    className="summary-box"
+                    value={brief.summary}
+                    onChange={e => update("summary", e.target.value)}
+                    placeholder="Write a short summary of the client's goal..."
+                  />
+                </div>
+
+                <div className="brief-workspace">
+                  <div className="workspace-toolbar">
+                    <div><span className="draft-label">WORKING DRAFT</span><p>Editable project information</p></div>
+                    <div className="toolbar-buttons">
+                      <button className="icon-button" title="Copy" onClick={copyProject}><Copy size={17} /></button>
+                      <button className="icon-button" title="Export" onClick={exportProject}><Download size={17} /></button>
+                      <button className="primary-button save-button" onClick={saveProject}><Save size={16} /> Save</button>
+                    </div>
+                  </div>
+
+                  <ItemSection title="Confirmed requirements" subtitle="What the client has clearly requested." field="confirmed" />
+                  <ItemSection title="Unclear requirements" subtitle="Wording that needs clarification." field="unclear" />
+                  <ItemSection title="Missing decisions" subtitle="Choices the client still needs to make." field="decisions" source={false} />
+                  <ItemSection title="Deliverables checklist" subtitle="Outputs that need to be completed." field="deliverables" source={false} checklist />
+                  <ItemSection title="Questions for the client" subtitle="Questions to resolve before work begins." field="questions" source={false} />
+
+                  <div className="editor-actions">
+                    <button className="secondary-button" onClick={copyProject}><Copy size={16} /> Copy</button>
+                    <button className="secondary-button" onClick={exportProject}><Download size={16} /> Export</button>
+                    <button className="primary-button" onClick={saveProject}><Save size={16} /> Save project</button>
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+
+          {page === "projects" && (
+            <>
+              <div className="page-heading">
+                <div><div className="eyebrow">YOUR WORKSPACE</div><h1>Projects</h1><p>Manage your saved project briefs.</p></div>
+                <button className="primary-button" onClick={newProject}><Plus size={16} /> New project</button>
+              </div>
+              <ProjectList projects={projects} openProject={openProject} deleteProject={deleteProject} />
+            </>
+          )}
+
+          {page === "settings" && (
+            <>
+              <div className="page-heading"><div><div className="eyebrow">PREFERENCES</div><h1>Settings</h1><p>Basic workspace information.</p></div></div>
+              <div className="settings-panel">
+                <h3>Workspace details</h3>
+                <p>BriefReady project clarification and management workspace.</p>
+                <div className="settings-line"><span>Saved projects</span><strong>{projects.length}</strong></div>
+                <div className="settings-line"><span>Storage</span><strong>This browser</strong></div>
+                <div className="settings-line"><span>AI integration</span><strong>Not used</strong></div>
+                <button className="secondary-button" onClick={() => {
+                  if (window.confirm("Delete all saved projects?")) {
+                    setProjects([]);
+                    notify("All projects deleted.");
+                  }
+                }}><Trash2 size={16} /> Clear all projects</button>
+              </div>
+            </>
+          )}
+
+          <footer className="app-footer">
+            <span>BriefReady · Plan. Clarify. Deliver.</span>
+            <span>Project clarity, in one workspace.</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+  );
 }
 
-@media (max-width: 650px) {
-  .sidebar {
-    position: fixed;
-    z-index: 40;
-    left: -270px;
-    top: 0;
-    bottom: 0;
-    width: 250px;
-    transition: left 0.25s;
+function ProjectList({ projects, openProject, deleteProject }) {
+  if (!projects.length) {
+    return <div className="empty-projects"><FolderOpen size={28} /><h3>No projects yet</h3><p>Create your first project brief to get started.</p></div>;
   }
 
-  .sidebar-open {
-    left: 0;
-  }
-
-  .mobile-overlay {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 30;
-    background: #0009;
-  }
-
-  .mobile-menu,
-  .mobile-close {
-    display: grid;
-    place-items: center;
-    background: transparent;
-    color: #eee;
-    border: 0;
-  }
-
-  .mobile-close {
-    margin-left: auto;
-  }
-
-  .topbar {
-    height: 62px;
-    padding: 0 15px;
-  }
-
-  .profile-button span {
-    display: none;
-  }
-
-  .page-content {
-    padding: 23px 15px;
-  }
-
-  .welcome-row,
-  .workspace-header {
-    align-items: flex-start;
-  }
-
-  .welcome-icon {
-    width: 48px;
-    height: 48px;
-  }
-
-  .welcome-icon svg {
-    width: 23px;
-  }
-
-  .stats-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .brief-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .generator-card {
-    padding: 17px;
-  }
-
-  .generator-footer {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .workspace-actions {
-    width: 100%;
-  }
-
-  .workspace-header {
-    flex-direction: column;
-  }
-
-  .workspace-actions button {
-    flex: 1;
-  }
+  return (
+    <div className="project-list">
+      {projects.map(project => (
+        <div className="project-row" key={project.id}>
+          <div className="project-icon"><FileText size={19} /></div>
+          <button className="project-details" onClick={() => openProject(project)}>
+            <strong>{project.title || "Untitled project"}</strong>
+            <span>{project.client || "No client name"} · {project.createdAt}</span>
+          </button>
+          <span className="project-count">{project.deliverables?.length || 0} deliverables</span>
+          <button className="icon-button" onClick={() => openProject(project)} title="Open"><ArrowRight size={17} /></button>
+          <button className="icon-button delete-button" onClick={() => {
+            if (window.confirm("Delete this project?")) deleteProject(project.id);
+          }} title="Delete"><Trash2 size={16} /></button>
+        </div>
+      ))}
+    </div>
+  );
 }
