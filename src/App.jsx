@@ -659,3 +659,39 @@ ${(brief.assumptions || []).map((x) => "- " + x).join("\n")}
                       >
                         <strong>{item.projectTitle}</strong>
                         <span>{item.savedAt}</span>
+                        </button>
+
+                      <button
+                        className="icon-button delete-item"
+                        title="Delete project"
+                        onClick={() => deleteBrief(item.id)}
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+
+          {page === "settings" && (
+            <div className="settings-page">
+              <div className="eyebrow">PREFERENCES</div>
+              <h1>Settings</h1>
+              <p>Manage your BriefReady workspace.</p>
+
+              <div className="summary-card">
+                <h3>Workspace information</h3>
+                <p>BriefReady AI Project Clarity Workspace</p>
+                <p>AI assistant: Gemini</p>
+                <p>Saved projects: {history.length}</p>
+              </div>
+            </div>
+          )}
+
+        </div>
+      </main>
+    </div>
+  );
+}
